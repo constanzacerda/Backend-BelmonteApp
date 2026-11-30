@@ -13,7 +13,6 @@ public class TrasladoService {
     private final TrasladoRepository repo;
 
     public Traslado guardar(Traslado t) {
-
         t.setEstado("Pendiente");
         return repo.save(t);
     }
@@ -36,12 +35,10 @@ public class TrasladoService {
         return null;
     }
 
-
     public Traslado actualizarViaje(Long id, Traslado viajeModificado) {
         Optional<Traslado> op = repo.findById(id);
         if (op.isPresent()) {
             Traslado viajeExistente = op.get();
-
 
             viajeExistente.setNombrePasajero(viajeModificado.getNombrePasajero());
             viajeExistente.setFecha(viajeModificado.getFecha());
@@ -51,17 +48,21 @@ public class TrasladoService {
             viajeExistente.setNumeroVuelo(viajeModificado.getNumeroVuelo());
             viajeExistente.setFotoRefUri(viajeModificado.getFotoRefUri());
 
-
             viajeExistente.setLatitudOrigen(viajeModificado.getLatitudOrigen());
             viajeExistente.setLongitudOrigen(viajeModificado.getLongitudOrigen());
             viajeExistente.setLatitudDestino(viajeModificado.getLatitudDestino());
             viajeExistente.setLongitudDestino(viajeModificado.getLongitudDestino());
 
-
-
             return repo.save(viajeExistente);
         }
         return null;
     }
-}
 
+    public boolean eliminar(Long id) {
+        if (repo.existsById(id)) {
+            repo.deleteById(id);
+            return true;
+        }
+        return false;
+    }
+}

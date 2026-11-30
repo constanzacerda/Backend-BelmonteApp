@@ -36,10 +36,16 @@ public class TrasladoController {
         return t != null ? ResponseEntity.ok(t) : ResponseEntity.notFound().build();
     }
 
-
     @PutMapping("/{id}")
     public ResponseEntity<Traslado> actualizarViajeCompleto(@PathVariable Long id, @Valid @RequestBody Traslado viajeModificado) {
         Traslado t = service.actualizarViaje(id, viajeModificado);
         return t != null ? ResponseEntity.ok(t) : ResponseEntity.notFound().build();
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> eliminar(@PathVariable Long id) {
+        return service.eliminar(id)
+                ? ResponseEntity.noContent().build()
+                : ResponseEntity.notFound().build();
     }
 }
